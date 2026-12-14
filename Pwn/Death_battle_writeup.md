@@ -11,13 +11,14 @@ Dùng checksec để kiểm tra các cơ chế bảo vệ của binary.
 checksec --file=./arena
 ```
 
-![image](https://hackmd.io/_uploads/Bk5xAmTeXe.png)
+<img width="413" height="116" alt="image" src="https://github.com/user-attachments/assets/079e7290-9ae1-43b6-9e87-0d08a72b4aec" />
+
 
 Binary không bật Canary và PIE. Khi kiểm tra các hàm bằng Ghidra, thấy hàm `win()` có gọi `system("/bin/sh")` nhưng không được sử dụng trong luồng thực thi thông thường.
 
-Vì vậy, tôi nghĩ đến hướng khai thác ret2win để ghi đè địa chỉ trả về để chuyển chương trình đến hàm `win()`.
+Vì vậy, nghĩ đến hướng khai thác ret2win để ghi đè địa chỉ trả về để chuyển chương trình đến hàm `win()`.
 
-![image](https://hackmd.io/_uploads/BJwwgEpeXl.png)
+<img width="489" height="149" alt="image" src="https://github.com/user-attachments/assets/6aaf66e2-dd09-4cf7-8769-2d53051d6faf" />
 
 ## 2. Phân tích luồng chương trình
 
@@ -30,7 +31,8 @@ Bắt đầu đọc hàm `main()` và thấy bốn hàm:
 
 Tiếp tục phân tích các hàm này để tìm cách tiếp cận hàm `win()`.
 
-![image](https://hackmd.io/_uploads/HyaakB6g7e.png)
+<img width="618" height="326" alt="image" src="https://github.com/user-attachments/assets/2853ff06-84dd-43d4-ab8d-52b957fb9398" />
+
 
 Đến `seal_shop()`, nhận thấy phần tính toán giá và thanh toán hơi phức tạp nên quyết định kiểm tra kỹ hơn.
 
@@ -62,10 +64,10 @@ Sau khi hoàn thành tournament, người chơi có 5000 gold. Vì vậy, mua 22
 
 Chọn 22 seals là pass.
 
-![image](https://hackmd.io/_uploads/SJsfAXTxmg.png)
-![image](https://hackmd.io/_uploads/B1n7CXagmx.png)
+<img width="514" height="124" alt="image" src="https://github.com/user-attachments/assets/63e5e9de-5639-446c-95e7-f1738a1322a8" />
+<img width="591" height="179" alt="image" src="https://github.com/user-attachments/assets/a8294cc8-cd33-41dc-9bbc-799360e4c6d2" />
 
-![image](https://hackmd.io/_uploads/B1gH07aemx.png)
+<img width="639" height="196" alt="image" src="https://github.com/user-attachments/assets/177f36c4-b5e0-49e2-a6f4-471c01e14187" />
 
 ## 4. Phân tích archive()
 
@@ -85,7 +87,7 @@ Do đó, dữ liệu đầu vào có thể vượt quá kích thước buffer v�
 
 **Đây chính là vị trí có thể khai thác để thực hiện ret2win.**
 
-![image](https://hackmd.io/_uploads/HJs0J4Te7l.png)
+<img width="473" height="324" alt="image" src="https://github.com/user-attachments/assets/3b6918d2-d443-4ff7-bdca-264715737578" />
 
 ## 5. Xây dựng payload
 
@@ -113,7 +115,7 @@ payload += p64(0x401016)
 payload += p64(0x4011b6)
 ```
 
-![image](https://hackmd.io/_uploads/rJ90QrTgXe.png)
+<img width="1005" height="134" alt="image" src="https://github.com/user-attachments/assets/41c5ebfc-bbed-488d-a32c-f23b6a51cfbc" />
 
 ## 6. Exploit
 
@@ -162,7 +164,7 @@ p.interactive()
 
 Sau khi chạy exploit, chương trình gọi được hàm `win()` và mở shell thành công.
 
-![image](https://hackmd.io/_uploads/BJZcJV6g7e.png)
+<img width="657" height="589" alt="image" src="https://github.com/user-attachments/assets/47a5ed9d-bfd7-4526-9e33-68a03ccf8c08" />
 
 ## 7. Lấy flag
 
@@ -179,4 +181,4 @@ Flag:
 W1{th3_l4st_ch4mp10n_st4nds}
 ```
 
-![image](https://hackmd.io/_uploads/B1IwkNpgQg.png)
+<img width="930" height="609" alt="image" src="https://github.com/user-attachments/assets/cd8c8556-d272-4aec-8fc3-6598e8f6c1f3" />
